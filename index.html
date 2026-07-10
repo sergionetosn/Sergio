@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yvone & Grão | Café com Prosa</title>
+    <style>
+        /* Reset e Cores Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --cor-principal: #4A3525; /* Marrom Café */
+            --cor-secundaria: #D4A373; /* Bege/Caramelo */
+            --cor-fundo: #FAEDCD; /* Creme Claro */
+            --cor-texto: #333333;
+            --branco: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho / Menu */
+        header {
+            background-color: var(--cor-principal);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            color: var(--cor-secundaria);
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        /* Banner Principal */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-principal);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--branco);
+            transform: scale(1.05);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--cor-principal);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .titulo-secao::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cor-secundaria);
+            margin: 0.5rem auto 0;
+        }
+
+        /* Cardápio */
+        .cardapio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .item-cafe {
+            background-color: var(--branco);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .item-cafe h3 {
+            color: var(--cor-principal);
+            margin-bottom: 0.5rem;
+        }
+
+        .preco {
+            color: var(--cor-secundaria);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Sobre a Yvone */
+        .sobre-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .sobre-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .sobre-texto p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { flex-direction: column; gap: 1rem; }
+            nav a { margin: 0 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Superior -->
+    <header>
+        <div class="logo">Yvone & Grão</div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#cardapio">Cardápio</a>
+            <a href="#sobre">A Yvone</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <h1>Yvone & Grão</h1>
+        <p>Mais que um café, um momento de pausa no seu dia. Grãos selecionados, receitas artesanais e o afeto que você merece.</p>
+        <a href="#cardapio" class="btn">Ver Cardápio</a>
+    </section>
+
+    <!-- Seção Cardápio -->
+    <section id="cardapio">
+        <h2 class="titulo-secao">Nossos Favoritos</h2>
+        <div class="cardapio-grid">
+            <div class="item-cafe">
+                <h3>Espresso da Casa</h3>
+                <p>Grãos 100% arábica com notas de chocolate e avelã.</p>
+                <div class="preco">R$ 7,00</div>
+            </div>
+            <div class="item-cafe">
+                <h3>Cappuccino Yvone</h3>
+                <p>O clássico italiano com um toque secreto de canela e raspas de chocolate belga.</p>
+                <div class="preco">R$ 12,50</div>
+            </div>
+            <div class="item-cafe">
+                <h3>Latte Macchiato</h3>
+                <p>Leite vaporizado cremoso com uma dose perfeita de espresso espresso.</p>
+                <div class="preco">R$ 11,00</div>
+            </div>
+            <div class="item-cafe">
+                <h3>Bolo de Vó</h3>
+                <p>Fatia fresquinha de bolo de fubá com goiabada ou cenoura com chocolate.</p>
+                <div class="preco">R$ 9,00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" style="background-color: #f3e5d8; max-width: 100%; width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;" class="sobre-container">
+            <div class="sobre-texto">
+                <h2 class="titulo-secao" style="text-align: left; justify-content: flex-start;">A Nossa História</h2>
+                <p>A <strong>Yvone & Grão</strong> nasceu do desejo de criar um refúgio acolhedor na cidade. Para a Yvone, o café nunca foi apenas uma bebida, mas um convite para uma boa conversa, um abraço em forma de xícara.</p>
+                <p>Cada grão utilizado em nossa cafeteria é escolhido a dedo de produtores locais, garantindo sustentabilidade, frescor e um aroma que invade a rua antes mesmo de abrirmos as portas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato / Horários -->
+    <section id="contato" style="text-align: center;">
+        <h2 class="titulo-secao">Venha nos Visitar</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Endereço:</strong> Rua dos Aromas, 123 - Bairro Alto</p>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Horário de Funcionamento:</strong> Segunda a Sábado, das 08h às 20h</p>
+        <p style="font-size: 1.2rem;"><strong>Instagram:</strong> @yvone.egrao</p>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Yvone & Grão - Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
