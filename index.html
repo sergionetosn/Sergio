@@ -3,264 +3,862 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yvone & Grão | Café com Prosa</title>
+    <title>Noveleland | O Parque Temático dos Noveleiros</title>
+    <!-- Tailwind CSS para um design rápido, moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para elegância e drama, Inter para legibilidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones expressivos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dramaPurple: '#2d0b5a',
+                        dramaGold: '#d4af37',
+                        dramaRed: '#8b0000',
+                        dramaRose: '#fda4af',
+                        dramaDark: '#120224',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* Reset e Cores Globais */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        /* Ajustes finos de scroll e transições suaves */
+        html {
+            scroll-behavior: smooth;
         }
-
-        :root {
-            --cor-principal: #4A3525; /* Marrom Café */
-            --cor-secundaria: #D4A373; /* Bege/Caramelo */
-            --cor-fundo: #FAEDCD; /* Creme Claro */
-            --cor-texto: #333333;
-            --branco: #FFFFFF;
-        }
-
-        body {
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            line-height: 1.6;
-        }
-
-        /* Cabeçalho / Menu */
-        header {
-            background-color: var(--cor-principal);
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        .logo {
-            color: var(--cor-secundaria);
-            font-size: 1.5rem;
-            font-weight: bold;
-            font-style: italic;
-        }
-
-        nav a {
-            color: var(--branco);
-            text-decoration: none;
-            margin-left: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--cor-secundaria);
-        }
-
-        /* Banner Principal */
-        .hero {
-            height: 80vh;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--branco);
-            padding: 0 1rem;
-            margin-top: 60px;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-family: 'Georgia', serif;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-
-        .btn {
-            background-color: var(--cor-secundaria);
-            color: var(--cor-principal);
-            padding: 0.8rem 2rem;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            transition: background 0.3s, transform 0.2s;
-        }
-
-        .btn:hover {
-            background-color: var(--branco);
-            transform: scale(1.05);
-        }
-
-        /* Seções Gerais */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .titulo-secao {
-            text-align: center;
-            font-size: 2.5rem;
-            color: var(--cor-principal);
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .titulo-secao::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 3px;
-            background-color: var(--cor-secundaria);
-            margin: 0.5rem auto 0;
-        }
-
-        /* Cardápio */
-        .cardapio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .item-cafe {
-            background-color: var(--branco);
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-
-        .item-cafe h3 {
-            color: var(--cor-principal);
-            margin-bottom: 0.5rem;
-        }
-
-        .preco {
-            color: var(--cor-secundaria);
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin-top: 0.5rem;
-        }
-
-        /* Sobre a Yvone */
-        .sobre-container {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .sobre-texto {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .sobre-texto p {
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-
-        /* Rodapé */
-        footer {
-            background-color: var(--cor-principal);
-            color: var(--branco);
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-        }
-
-        footer p {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-
-        /* Responsividade */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            header { flex-direction: column; gap: 1rem; }
-            nav a { margin: 0 0.7rem; }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(8px);
         }
     </style>
 </head>
-<body>
+<body class="bg-dramaDark text-white font-sans overflow-x-hidden">
 
-    <!-- Menu Superior -->
-    <header>
-        <div class="logo">Yvone & Grão</div>
-        <nav>
-            <a href="#inicio">Início</a>
-            <a href="#cardapio">Cardápio</a>
-            <a href="#sobre">A Yvone</a>
-            <a href="#contato">Contato</a>
-        </nav>
+    <!-- Header / Barra de Navegação -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-dramaDark/80 backdrop-blur-custom border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <span class="font-serif text-2xl font-extrabold tracking-wider text-dramaGold">
+                    NOVELE<span class="text-white">LAND</span>
+                </span>
+                <i class="fa-solid fa-ticket-simple text-dramaGold animate-pulse"></i>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+                <a href="#setores" class="hover:text-dramaGold transition-colors">Setores dos Autores</a>
+                <a href="#atracoes" class="hover:text-dramaGold transition-colors">Atrações</a>
+                <a href="#quiz" class="hover:text-dramaGold transition-colors">Qual personagem você é?</a>
+                <a href="#ingressos" class="hover:text-dramaGold transition-colors">Bilheteria</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase flex items-center gap-1.5 animate-pulse">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span> Parque Aberto
+                </span>
+                <a href="#ingressos" class="bg-gradient-to-r from-dramaGold to-yellow-600 text-dramaDark px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:brightness-110 transition-all transform hover:-translate-y-0.5">
+                    Comprar Passaporte
+                </a>
+            </div>
+        </div>
     </header>
 
-    <!-- Seção Principal (Hero) -->
-    <section id="inicio" class="hero">
-        <h1>Yvone & Grão</h1>
-        <p>Mais que um café, um momento de pausa no seu dia. Grãos selecionados, receitas artesanais e o afeto que você merece.</p>
-        <a href="#cardapio" class="btn">Ver Cardápio</a>
+    <!-- Seção Hero (Banner Principal do Parque) -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Imersivo utilizando a imagem recuperada de parque de diversões -->
+        <div class="absolute inset-0 z-0">
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_0" alt="Montanha-russa do Noveleland" class="w-full h-full object-cover filter brightness-50 contrast-125 scale-105 transform">
+            <div class="absolute inset-0 bg-gradient-to-t from-dramaDark via-dramaDark/70 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center mt-8">
+            <span class="inline-block bg-dramaGold/20 border border-dramaGold/40 text-dramaGold px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                O Primeiro Parque Temático de Telenovelas do Mundo
+            </span>
+            <h1 class="font-serif text-5xl md:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-dramaGold leading-tight mb-6">
+                Onde o <span class="italic text-dramaGold">Vale a Pena</span> Vira Realidade!
+            </h1>
+            <p class="text-lg md:text-2xl text-zinc-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+                Esqueça os castelos comuns. Viva a adrenalina das vilãs mais icônicas, emocione-se no calçadão do Leblon e mergulhe em mundos exóticos das novelas que pararam o Brasil.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#setores" class="w-full sm:w-auto bg-white text-dramaDark px-8 py-4 rounded-xl font-bold text-lg hover:bg-zinc-200 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compass"></i> Explorar o Mapa
+                </a>
+                <a href="#quiz" class="w-full sm:w-auto bg-transparent border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Testar Sua Vibe
+                </a>
+            </div>
+        </div>
+
+        <!-- Indicador de Scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 opacity-75">
+            <span class="text-xs uppercase tracking-widest text-zinc-400">Desça para vivenciar</span>
+            <i class="fa-solid fa-chevron-down animate-bounce text-dramaGold text-lg"></i>
+        </div>
     </section>
 
-    <!-- Seção Cardápio -->
-    <section id="cardapio">
-        <h2 class="titulo-secao">Nossos Favoritos</h2>
-        <div class="cardapio-grid">
-            <div class="item-cafe">
-                <h3>Espresso da Casa</h3>
-                <p>Grãos 100% arábica com notas de chocolate e avelã.</p>
-                <div class="preco">R$ 7,00</div>
+    <!-- Mapa Interativo do Parque / Setores de Autores -->
+    <section id="setores" class="py-24 bg-gradient-to-b from-dramaDark to-black relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-dramaGold font-semibold uppercase tracking-widest text-sm">Exploração Guia</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold mt-2">Áreas dos Grandes Autores</h2>
+                <p class="text-zinc-400 max-w-2xl mx-auto mt-4">Nossos engenheiros e diretores de cena reconstruíram as locações mais famosas da TV brasileira para você caminhar dentro da ficção.</p>
             </div>
-            <div class="item-cafe">
-                <h3>Cappuccino Yvone</h3>
-                <p>O clássico italiano com um toque secreto de canela e raspas de chocolate belga.</p>
-                <div class="preco">R$ 12,50</div>
+
+            <!-- Tabs de Seleção de Autor -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="switchZone('maneco')" id="btn-maneco" class="zone-btn active px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-dramaPurple border-2 border-dramaGold text-white shadow-lg">
+                    <i class="fa-solid fa-mug-hot text-dramaGold"></i> Manoel Carlos: Charme do Leblon
+                </button>
+                <button onclick="switchZone('gloria')" id="btn-gloria" class="zone-btn px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-white/5 border border-white/10 text-zinc-400 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-globe"></i> Glória Perez: Mundos Exóticos
+                </button>
+                <button onclick="switchZone('jea')" id="btn-jea" class="zone-btn px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-white/5 border border-white/10 text-zinc-400 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-masks-theater"></i> João Emanuel: Divino & Tensão
+                </button>
+                <button onclick="switchZone('walcyr')" id="btn-walcyr" class="zone-btn px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-white/5 border border-white/10 text-zinc-400 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-cake-candles"></i> Walcyr Carrasco: O Casarão
+                </button>
             </div>
-            <div class="item-cafe">
-                <h3>Latte Macchiato</h3>
-                <p>Leite vaporizado cremoso com uma dose perfeita de espresso espresso.</p>
-                <div class="preco">R$ 11,00</div>
+
+            <!-- Conteúdo Dinâmico das Zonas -->
+            <!-- 1. MANOEL CARLOS (Leblon) -->
+            <div id="zone-maneco" class="zone-content grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-dramaPurple/80 border border-dramaGold/30 rounded-lg text-dramaGold"><i class="fa-solid fa-heart-pulse text-2xl"></i></span>
+                        <h3 class="font-serif text-3xl md:text-4xl font-extrabold">O Bairro Mais Elegante da Fição</h3>
+                    </div>
+                    <p class="text-zinc-300 leading-relaxed font-light">
+                        Bem-vindo à charmosa área inspirada no Leblon. Aqui, a vida corre ao ritmo de Bossa Nova, casamentos cheios de drama se desfazem, e o café está sempre quente na xícara de alguma das icônicas Helenas. 
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-dramaGold mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Presença de Anita</h4>
+                                <p class="text-sm text-zinc-400">Explore o enigmático quarto da minissérie num passeio imersivo de suspense.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-dramaGold mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Laços de Família</h4>
+                                <p class="text-sm text-zinc-400">Cabines de fotos exclusivas para registrar momentos de carinho (e até uma simulação digital clássica de corte de cabelo ao som de Love by Grace).</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Easter Egg: Cafeteria Yvone & Grão unindo as histórias! -->
+                    <div class="bg-gradient-to-r from-amber-950 to-amber-900 border border-amber-600/30 p-4 rounded-xl flex gap-4 items-center">
+                        <i class="fa-solid fa-mug-saucer text-amber-500 text-3xl"></i>
+                        <div>
+                            <h5 class="text-amber-300 font-bold text-base">Parceria Gastronômica Especial</h5>
+                            <p class="text-xs text-amber-100">Visite o café <span class="font-semibold text-white">Yvone & Grão</span> no calçadão de nossa réplica do Leblon para degustar doces tradicionais e cappuccino premium!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-dramaGold to-dramaPurple rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                        <!-- Imagem do calçadão/mar do Leblon recuperada de "beach" -->
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_1" alt="Leblon do Manoel Carlos" class="w-full h-[400px] object-cover filter brightness-90">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                            <span class="text-xs uppercase tracking-widest text-dramaGold font-bold">Atrativo Principal</span>
+                            <h4 class="font-serif text-2xl font-bold mt-1">Passeio no Calçadão do Leblon ao Pôr do Sol</h4>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="item-cafe">
-                <h3>Bolo de Vó</h3>
-                <p>Fatia fresquinha de bolo de fubá com goiabada ou cenoura com chocolate.</p>
-                <div class="preco">R$ 9,00</div>
+
+            <!-- 2. GLÓRIA PEREZ (Mundos Exóticos) -->
+            <div id="zone-gloria" class="zone-content hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-red-950/80 border border-rose-500/30 rounded-lg text-rose-400"><i class="fa-solid fa-earth-americas text-2xl"></i></span>
+                        <h3 class="font-serif text-3xl md:text-4xl font-extrabold">O Universo Sem Fronteiras</h3>
+                    </div>
+                    <p class="text-zinc-300 leading-relaxed font-light">
+                        Atravesse portais intercontinentais em questão de segundos. De clones humanos criados em laboratório às areias místicas de Marrocos, passando pela energia inesgotável da Índia. Inshalá!
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-rose-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Labirinto O Clone</h4>
+                                <p class="text-sm text-zinc-400">Um labirinto espelhado e misterioso de clonagem científica e mistérios árabes.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-rose-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Caminho das Índias</h4>
+                                <p class="text-sm text-zinc-400">Atrações radicais sob as cores e ritmos de Bollywood.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-rose-500 to-amber-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                        <!-- Imagem do deserto marroquino recuperada de "desert" -->
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_2" alt="Área deserto de O Clone" class="w-full h-[400px] object-cover">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                            <span class="text-xs uppercase tracking-widest text-rose-400 font-bold">Atrativo Principal</span>
+                            <h4 class="font-serif text-2xl font-bold mt-1">As Dunas Misteriosas de Marrocos</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. JOÃO EMANUEL CARNEIRO (Divino & Tensão) -->
+            <div id="zone-jea" class="zone-content hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-amber-950/80 border border-amber-500/30 rounded-lg text-amber-500"><i class="fa-solid fa-bolt text-2xl"></i></span>
+                        <h3 class="font-serif text-3xl md:text-4xl font-extrabold">Avenida Brasil & Altos Clímaxes</h3>
+                    </div>
+                    <p class="text-zinc-300 leading-relaxed font-light">
+                        Sinta a batida tensa e congelante que marcou as noites das famílias brasileiras. Vivencie o lixão de Mãe Lucinda, sinta a fúria das vinganças elaboradas e participe do show icônico da vilania.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Carminha's Mirror Maze</h4>
+                                <p class="text-sm text-zinc-400">Um labirinto repleto de insultos hilários gravados pela própria rainha do Divino.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Show "Beijinho Doce" no Teatro Flora & Donatela</h4>
+                                <p class="text-sm text-zinc-400">Duelo de divas musicais com a plateia decidindo de forma interativa quem é a verdadeira vilã.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-red-600 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                        <!-- Imagem conceitual de tensão urbana e entretenimento -->
+                        <div class="w-full h-[400px] bg-gradient-to-br from-purple-900 to-slate-900 flex flex-col justify-center items-center text-center p-8">
+                            <i class="fa-solid fa-camera text-7xl text-dramaGold mb-4 animate-bounce"></i>
+                            <h4 class="font-serif text-3xl font-bold">O Congelamento Lendário</h4>
+                            <p class="text-zinc-400 max-w-md mt-2">Fique no ponto marcado e registre sua própria foto de encerramento de capítulo com o famoso efeito cinza e dramático das novelas das 21h!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. WALCYR CARRASCO (O Casarão das Confusões) -->
+            <div id="zone-walcyr" class="zone-content hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-emerald-950/80 border border-emerald-500/30 rounded-lg text-emerald-400"><i class="fa-solid fa-face-laugh text-2xl"></i></span>
+                        <h3 class="font-serif text-3xl md:text-4xl font-extrabold">O Reino das Confusões e do Amor Puro</h3>
+                    </div>
+                    <p class="text-zinc-300 leading-relaxed font-light">
+                        Prepare-se para o humor caipira clássico, doces gigantes de chocolate e histórias repletas de almas gêmeas eternas e muita, mas muita confusão em fazendas encantadoras!
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Splash de Chocolate com Pimenta</h4>
+                                <p class="text-sm text-zinc-400">Um brinquedo aquático eletrizante com cheirinho suave e doce de chocolate real ao final da queda.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Carrinho de Bate-Bate "Petruchio vs Catarina"</h4>
+                                <p class="text-sm text-zinc-400">Pratos voando em projeções 3D enquanto você tenta bater nos adversários nesse confronto amoroso clássico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-lime-400 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                        <!-- Imagem de chocolate e doces resgatada -->
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_3" alt="Chocolate com Pimenta Splash" class="w-full h-[400px] object-cover">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                            <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Atrativo Principal</span>
+                            <h4 class="font-serif text-2xl font-bold mt-1">O Labirinto da Fábrica de Chocolates Bombom</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Lista Detalhada das Atrações por Foco de Emoção -->
+    <section id="atracoes" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                <div>
+                    <span class="text-dramaGold font-semibold uppercase tracking-widest text-sm">Diversão Sem Limites</span>
+                    <h2 class="font-serif text-4xl md:text-6xl font-bold mt-2">Escolha Sua Dose de Emoção</h2>
+                </div>
+                <p class="text-zinc-400 max-w-md">De montanhas-russas cheias de intrigas a passeios românticos tranquilos de Bossa Nova. Clique em qualquer card para revelar o nível de drama!</p>
+            </div>
+
+            <!-- Grid de Atrações -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Atração 1: Mulheres Apaixonadas (Manoel Carlos) -->
+                <div onclick="openModal('coaster-mulheres')" class="bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden hover:border-dramaGold/40 hover:-translate-y-2 transition-all duration-300 cursor-pointer group flex flex-col h-full">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 bg-purple-900/90 text-purple-200 border border-purple-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Manoel Carlos</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-dramaGold transition-colors">Montanha-Russa Mulheres Apaixonadas</h3>
+                            <p class="text-zinc-400 text-sm mt-2 line-clamp-3">Suba a bordo da montanha-russa emocional mais dramática do planeta! Quedas livres repentinas que representam ciúmes viscerais, seguidas por calmas subidas ao som de bossa nova.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+                            <span class="text-xs font-bold text-zinc-500 uppercase">Nível de Emoção:</span>
+                            <span class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-extrabold uppercase">Extremo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atração 2: Presença de Anita (Manoel Carlos) -->
+                <div onclick="openModal('anita-mansion')" class="bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden hover:border-dramaGold/40 hover:-translate-y-2 transition-all duration-300 cursor-pointer group flex flex-col h-full">
+                    <div class="relative h-48 bg-gradient-to-br from-rose-950 to-stone-900 flex items-center justify-center">
+                        <i class="fa-solid fa-key text-7xl text-rose-400/40 animate-pulse"></i>
+                        <span class="absolute top-4 right-4 bg-purple-900/90 text-purple-200 border border-purple-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Manoel Carlos</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-dramaGold transition-colors">Mansão Secreta de Anita</h3>
+                            <p class="text-zinc-400 text-sm mt-2 line-clamp-3">Um labirinto interativo no escuro com atmosfera envolvente de mistério, paixão proibida e suspense sonoro de primeira qualidade.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+                            <span class="text-xs font-bold text-zinc-500 uppercase">Nível de Emoção:</span>
+                            <span class="text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-extrabold uppercase">Mistério</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atração 3: História de Amor (Manoel Carlos) -->
+                <div onclick="openModal('lagoa-amor')" class="bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden hover:border-dramaGold/40 hover:-translate-y-2 transition-all duration-300 cursor-pointer group flex flex-col h-full">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_0" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 bg-purple-900/90 text-purple-200 border border-purple-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Manoel Carlos</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-dramaGold transition-colors">Pedalinhos História de Amor</h3>
+                            <p class="text-zinc-400 text-sm mt-2 line-clamp-3">Acalme seu coração em um pacífico lago de pedalinhos desenhado exatamente como a Lagoa Rodrigo de Freitas. Desfrute de áudio guias com histórias de amor.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+                            <span class="text-xs font-bold text-zinc-500 uppercase">Nível de Emoção:</span>
+                            <span class="text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded font-extrabold uppercase">Tranquilo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atração 4: Chocolate com Pimenta (Walcyr Carrasco) -->
+                <div onclick="openModal('chocolate-splash')" class="bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden hover:border-dramaGold/40 hover:-translate-y-2 transition-all duration-300 cursor-pointer group flex flex-col h-full">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 bg-emerald-900/90 text-emerald-200 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Walcyr Carrasco</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-dramaGold transition-colors">Splash Chocolate com Pimenta</h3>
+                            <p class="text-zinc-400 text-sm mt-2 line-clamp-3">O clássico brinquedo de descida na água com um aroma delicioso de chocolate que simula uma grande queda direta nos tanques da icônica fábrica de bombons.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+                            <span class="text-xs font-bold text-zinc-500 uppercase">Nível de Emoção:</span>
+                            <span class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-extrabold uppercase">Extremo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atração 5: O Clone (Glória Perez) -->
+                <div onclick="openModal('clone-maze')" class="bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden hover:border-dramaGold/40 hover:-translate-y-2 transition-all duration-300 cursor-pointer group flex flex-col h-full">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/5599406241427744330_2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 bg-rose-900/90 text-rose-200 border border-rose-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Glória Perez</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-dramaGold transition-colors">Labirinto Científico O Clone</h3>
+                            <p class="text-zinc-400 text-sm mt-2 line-clamp-3">Passeie por uma réplica misteriosa do deserto e laboratórios futuristas do Dr. Albieri, desafiando ilusões espelhadas de clones perfeitos.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+                            <span class="text-xs font-bold text-zinc-500 uppercase">Nível de Emoção:</span>
+                            <span class="text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-extrabold uppercase">Moderado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atração 6: Avenida Brasil (João Emanuel Carneiro) -->
+                <div onclick="openModal('avenida-escape')" class="bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden hover:border-dramaGold/40 hover:-translate-y-2 transition-all duration-300 cursor-pointer group flex flex-col h-full">
+                    <div class="relative h-48 bg-gradient-to-br from-red-950 to-black flex items-center justify-center">
+                        <i class="fa-solid fa-circle-exclamation text-7xl text-amber-500/40 animate-pulse"></i>
+                        <span class="absolute top-4 right-4 bg-orange-950/90 text-orange-200 border border-orange-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">J. Emanuel</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-dramaGold transition-colors">Fuga do Lixão: Escape Room</h3>
+                            <p class="text-zinc-400 text-sm mt-2 line-clamp-3">Seja ágil! Você tem 20 minutos para decifrar segredos sob o teto da Mãe Lucinda antes que os gritos imponentes da lendária vilã Carminha tranquem você para sempre.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-6">
+                            <span class="text-xs font-bold text-zinc-500 uppercase">Nível de Emoção:</span>
+                            <span class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-extrabold uppercase">Desafio</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Seção Sobre -->
-    <section id="sobre" style="background-color: #f3e5d8; max-width: 100%; width: 100%;">
-        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;" class="sobre-container">
-            <div class="sobre-texto">
-                <h2 class="titulo-secao" style="text-align: left; justify-content: flex-start;">A Nossa História</h2>
-                <p>A <strong>Yvone & Grão</strong> nasceu do desejo de criar um refúgio acolhedor na cidade. Para a Yvone, o café nunca foi apenas uma bebida, mas um convite para uma boa conversa, um abraço em forma de xícara.</p>
-                <p>Cada grão utilizado em nossa cafeteria é escolhido a dedo de produtores locais, garantindo sustentabilidade, frescor e um aroma que invade a rua antes mesmo de abrirmos as portas.</p>
+    <!-- Modal de Informações da Atração (Dinâmico) -->
+    <div id="attraction-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-all duration-300">
+        <div class="bg-zinc-900 border border-white/10 rounded-2xl max-w-lg w-full p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content">
+                <!-- Conteúdo será injetado pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Interativo: Qual Personagem Clássico Você É? -->
+    <section id="quiz" class="py-24 bg-gradient-to-b from-black to-dramaDark relative">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-dramaGold font-semibold uppercase tracking-widest text-sm">Entre na Personagem</span>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold mt-2">Quem é Você na Noveleland?</h2>
+                <p class="text-zinc-400 mt-4">Responda a este rápido e divertido teste de personalidade para descobrir qual grande protagonista ou vilã das telinhas governa o seu interior!</p>
+            </div>
+
+            <!-- Card de Perguntas -->
+            <div class="bg-zinc-900/50 border border-white/10 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-dramaPurple/20 rounded-full blur-2xl"></div>
+                
+                <div id="quiz-question-box">
+                    <div class="flex justify-between items-center text-xs text-dramaGold font-bold uppercase tracking-widest mb-6">
+                        <span>Pergunta <span id="current-question-num">1</span> de 3</span>
+                        <div class="h-1.5 w-24 bg-zinc-800 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-dramaGold transition-all duration-300" style="width: 33%"></div>
+                        </div>
+                    </div>
+
+                    <h3 id="quiz-question-text" class="font-serif text-2xl md:text-3xl font-bold mb-8">Como você prefere resolver um conflito amoroso?</h3>
+                    
+                    <div id="quiz-options" class="flex flex-col gap-4">
+                        <!-- Botões de Opções Injetados por JS -->
+                    </div>
+                </div>
+
+                <!-- Resultado do Quiz -->
+                <div id="quiz-result-box" class="hidden text-center py-6">
+                    <i class="fa-solid fa-crown text-dramaGold text-6xl mb-6 animate-bounce"></i>
+                    <h3 class="text-zinc-400 uppercase tracking-widest text-sm font-semibold">Seu Verdadeiro Eu das Novelas:</h3>
+                    <h4 id="result-name" class="font-serif text-4xl md:text-5xl font-extrabold text-white mt-2 mb-4">Carminha de Avenida Brasil</h4>
+                    <p id="result-description" class="text-zinc-300 font-light leading-relaxed max-w-xl mx-auto mb-8">Você é uma lenda viva do drama, focada em seus objetivos e impossível de ser ignorada! Planeja vinganças como mestre e não aceita menos que o topo absoluto.</p>
+                    <button onclick="resetQuiz()" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition-all">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> Jogar Novamente
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Seção Contato / Horários -->
-    <section id="contato" style="text-align: center;">
-        <h2 class="titulo-secao">Venha nos Visitar</h2>
-        <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Endereço:</strong> Rua dos Aromas, 123 - Bairro Alto</p>
-        <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Horário de Funcionamento:</strong> Segunda a Sábado, das 08h às 20h</p>
-        <p style="font-size: 1.2rem;"><strong>Instagram:</strong> @yvone.egrao</p>
+    <!-- Seção de Compra de Ingressos (Calculadora Dinâmica) -->
+    <section id="ingressos" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Informações e Tipos de Passaportes -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <div>
+                        <span class="text-dramaGold font-semibold uppercase tracking-widest text-sm">Adquira Já</span>
+                        <h2 class="font-serif text-4xl md:text-6xl font-bold mt-2">Passaportes de Entrada</h2>
+                        <p class="text-zinc-400 mt-4">Compre antecipadamente e garanta descontos especiais para o maior parque do Brasil.</p>
+                    </div>
+
+                    <!-- Cards de Tipos de Entrada -->
+                    <div class="space-y-4">
+                        <!-- Helena Premium -->
+                        <div class="bg-zinc-900/60 border border-white/5 p-6 rounded-xl flex justify-between items-center gap-4 hover:border-dramaGold/30 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-purple-950 text-dramaGold p-4 rounded-lg"><i class="fa-solid fa-mug-hot text-2xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Passaporte Helena (Leblon Vip)</h4>
+                                    <p class="text-xs text-zinc-400">Entrada prioritária + xícara de café colecionável do parque.</p>
+                                </div>
+                            </div>
+                            <span class="text-xl font-bold text-dramaGold">R$ 150</span>
+                        </div>
+
+                        <!-- Carminha Deluxe -->
+                        <div class="bg-zinc-900/60 border border-white/5 p-6 rounded-xl flex justify-between items-center gap-4 hover:border-dramaGold/30 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-amber-950 text-amber-500 p-4 rounded-lg"><i class="fa-solid fa-crown text-2xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Passaporte Carminha (Lixão Deluxe)</h4>
+                                    <p class="text-xs text-zinc-400">Fura-filas ilimitado nas 3 atrações mais extremas.</p>
+                                </div>
+                            </div>
+                            <span class="text-xl font-bold text-dramaGold">R$ 180</span>
+                        </div>
+
+                        <!-- Inshalá Gold -->
+                        <div class="bg-zinc-900/60 border border-white/5 p-6 rounded-xl flex justify-between items-center gap-4 hover:border-dramaGold/30 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-rose-950 text-rose-400 p-4 rounded-lg"><i class="fa-solid fa-gem text-2xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Passaporte Jade (Inshalá Gold)</h4>
+                                    <p class="text-xs text-zinc-400">Passe duplo, almoço no restaurante árabe e fotos VIP inclusas.</p>
+                                </div>
+                            </div>
+                            <span class="text-xl font-bold text-dramaGold">R$ 200</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Passagem Interativa -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-dramaPurple/30 to-black border border-dramaGold/20 p-8 rounded-2xl shadow-2xl relative">
+                    <div class="absolute top-0 right-0 p-3 bg-dramaGold/10 border-b border-l border-dramaGold/20 text-xs font-bold text-dramaGold uppercase rounded-tr-2xl rounded-bl-xl">Calculadora</div>
+                    
+                    <h3 class="font-serif text-2xl font-bold mb-6">Monte seu Combo</h3>
+
+                    <!-- Tipo de Ingresso -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Selecione o Passaporte</label>
+                        <select id="ticket-type" onchange="calculateTotal()" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-dramaGold">
+                            <option value="150">Passaporte Helena (Leblon Vip) - R$ 150</option>
+                            <option value="180">Passaporte Carminha (Lixão Deluxe) - R$ 180</option>
+                            <option value="200">Passaporte Jade (Inshalá Gold) - R$ 200</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantidade -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Quantidade de Ingressos</label>
+                        <div class="flex items-center gap-3">
+                            <button onclick="changeQty(-1)" class="bg-zinc-800 hover:bg-zinc-700 text-white w-10 h-10 rounded-lg font-bold flex items-center justify-center transition-colors">-</button>
+                            <span id="ticket-qty" class="text-xl font-bold w-12 text-center">1</span>
+                            <button onclick="changeQty(1)" class="bg-zinc-800 hover:bg-zinc-700 text-white w-10 h-10 rounded-lg font-bold flex items-center justify-center transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Código Promocional -->
+                    <div class="mb-8">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Cupom de Desconto</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="coupon-code" placeholder="Tente 'VALEAPENA'" class="flex-grow bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-500 uppercase focus:outline-none focus:border-dramaGold">
+                            <button onclick="applyCoupon()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-4 rounded-xl text-sm transition-all">Aplicar</button>
+                        </div>
+                        <p id="coupon-msg" class="text-xs mt-1.5 hidden"></p>
+                    </div>
+
+                    <!-- Resumo Geral -->
+                    <div class="border-t border-white/10 pt-6 flex flex-col gap-3">
+                        <div class="flex justify-between text-zinc-400 text-sm">
+                            <span>Subtotal:</span>
+                            <span id="subtotal-val">R$ 150,00</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-400 text-sm">
+                            <span>Desconto:</span>
+                            <span id="discount-val" class="text-emerald-400">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-white/10 pt-4">
+                            <span class="text-lg font-bold">Total estimado:</span>
+                            <span id="total-val" class="text-3xl font-serif font-black text-dramaGold">R$ 150,00</span>
+                        </div>
+                    </div>
+
+                    <button onclick="alert('Inscrição simulada com sucesso! Prepare sua pose dramática!')" class="w-full bg-gradient-to-r from-dramaGold to-amber-600 text-dramaDark font-bold py-4 rounded-xl text-center text-lg mt-8 shadow-lg hover:brightness-110 transition-all">
+                        Garantir Meus Ingressos
+                    </button>
+                </div>
+
+            </div>
+        </div>
     </section>
 
     <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 Yvone & Grão - Todos os direitos reservados.</p>
+    <footer class="bg-dramaDark border-t border-white/10 py-12 text-zinc-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <span class="font-serif text-xl font-extrabold tracking-wider text-dramaGold">
+                    NOVELE<span class="text-white">LAND</span>
+                </span>
+                <p>&copy; 2026 Noveleland Entretenimento S.A. Todos os direitos reservados.</p>
+            </div>
+            
+            <div class="flex items-center gap-6 text-lg text-zinc-400">
+                <a href="#" class="hover:text-dramaGold"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-dramaGold"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-dramaGold"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
     </footer>
 
+    <!-- Scripts de Interatividade -->
+    <script>
+        // Troca de Áreas de Autores (Zonas)
+        function switchZone(zoneId) {
+            // Ocultar todos os blocos de conteúdo de zonas
+            document.querySelectorAll('.zone-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Exibir a zona selecionada
+            document.getElementById('zone-' + zoneId).classList.remove('hidden');
+
+            // Resetar estados ativos de botões
+            document.querySelectorAll('.zone-btn').forEach(btn => {
+                btn.className = "zone-btn px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-white/5 border border-white/10 text-zinc-400 hover:bg-white/10 hover:text-white";
+            });
+
+            // Ativar botão correto
+            const activeBtn = document.getElementById('btn-' + zoneId);
+            if(zoneId === 'maneco') {
+                activeBtn.className = "zone-btn active px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-dramaPurple border-2 border-dramaGold text-white shadow-lg";
+            } else if(zoneId === 'gloria') {
+                activeBtn.className = "zone-btn active px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-rose-950 border-2 border-rose-500 text-white shadow-lg";
+            } else if(zoneId === 'jea') {
+                activeBtn.className = "zone-btn active px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-amber-950 border-2 border-amber-500 text-white shadow-lg";
+            } else if(zoneId === 'walcyr') {
+                activeBtn.className = "zone-btn active px-6 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 transition-all duration-300 bg-emerald-950 border-2 border-emerald-500 text-white shadow-lg";
+            }
+        }
+
+        // Banco de dados dinâmico de Atrações (Modals)
+        const attractionsDB = {
+            'coaster-mulheres': {
+                title: "Montanha-Russa Mulheres Apaixonadas",
+                tag: "Manoel Carlos - Leblon",
+                description: "Projetada para simular o caos psicológico dos triângulos amorosos clássicos do Maneco. Você passará por quedas incríveis de até 80 graus representando desilusões de amor, seguidas de loopings desafiadores de ciúme.",
+                audioTip: "Ao final da atração, você escutará um solo incrível de saxofone relaxante."
+            },
+            'anita-mansion': {
+                title: "A Mansão de Anita",
+                tag: "Manoel Carlos - Suspense",
+                description: "Caminhe no quarto misterioso de Anita. Este atrativo interativo combina atrizes reais com fantásticas ilusões e jogos de luz projetados para contar a irresistível e inquietante paixão da minissérie brasileira.",
+                audioTip: "Fique atento ao som de gaitas de boca ocultas nas paredes."
+            },
+            'lagoa-amor': {
+                title: "Pedalinhos História de Amor",
+                tag: "Manoel Carlos - Romântico",
+                description: "Suba em belíssimos pedalinhos temáticos em formato de cisnes clássicos. Navegue calmamente por uma réplica em tamanho menor da Lagoa Rodrigo de Freitas, ouvindo fofocas icônicas de Helena nos alto-falantes.",
+                audioTip: "Uma experiência perfeita e relaxante para toda a família."
+            },
+            'chocolate-splash': {
+                title: "Splash de Chocolate com Pimenta",
+                tag: "Walcyr Carrasco - Radical",
+                description: "Suba na fazenda de Petruchio e caia com velocidade extrema de 15 metros de altura no tanque industrial de chocolates da fábrica de doces. A água é tratada e aromatizada com chocolate natural de verdade!",
+                audioTip: "Prepare-se para se molhar muito e rir bastante das confusões."
+            },
+            'clone-maze': {
+                title: "Labirinto Científico O Clone",
+                tag: "Glória Perez - Aventura",
+                description: "Vá do calor absoluto de Marrocos ao laboratório estéril da genética de Albieri. Encontre a saídas de espelhos repletas de projeções de clones que imitam seus movimentos com segundos de atraso.",
+                audioTip: "Ideal para fotos estéticas e danças tradicionais simuladas."
+            },
+            'avenida-escape': {
+                title: "Fuga do Lixão da Carminha",
+                tag: "João Emanuel - Desafio",
+                description: "Um jogo rápido de fuga em grupo onde você é um funcionário infiltrado na mansão do Divino. Você precisará encontrar relatórios e joias perdidas no lixão antes que os alarmes alertem a malvada Carminha.",
+                audioTip: "A trilha sonora clássica do encerramento aumenta de velocidade a cada minuto."
+            }
+        };
+
+        function openModal(id) {
+            const data = attractionsDB[id];
+            if(!data) return;
+
+            const contentHtml = `
+                <span class="text-xs bg-dramaGold/20 border border-dramaGold/30 text-dramaGold px-2.5 py-1 rounded font-bold uppercase tracking-wider">${data.tag}</span>
+                <h3 class="font-serif text-3xl font-extrabold mt-3 text-white">${data.title}</h3>
+                <p class="text-zinc-300 mt-4 text-base leading-relaxed font-light">${data.description}</p>
+                <div class="mt-6 p-4 bg-zinc-800/50 border border-white/5 rounded-xl flex gap-3 items-start">
+                    <i class="fa-solid fa-volume-high text-dramaGold mt-1"></i>
+                    <div>
+                        <h4 class="font-semibold text-white text-sm">Experiência Sonora Incorporada:</h4>
+                        <p class="text-xs text-zinc-400 mt-1">${data.audioTip}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-content').innerHTML = contentHtml;
+            const modal = document.getElementById('attraction-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('attraction-modal').classList.add('hidden');
+        }
+
+        // Quiz Inteligente das Novelas
+        const quizQuestions = [
+            {
+                q: "Qual a sua atitude imediata ao descobrir um segredo bombástico?",
+                options: [
+                    { t: "Vou desabafar e chorar com uma amiga tomando café no Leblon.", score: "helena" },
+                    { t: "Planejo minuciosamente uma vingança que destruirá vidas.", score: "carminha" },
+                    { t: "Danço com véus dourados para tentar acalmar meu coração.", score: "jade" },
+                    { t: "Grito meu clássico bordão para a vizinhança inteira ouvir!", score: "jura" }
+                ]
+            },
+            {
+                q: "Qual o cenário perfeito para você viver uma reconciliação?",
+                options: [
+                    { t: "Na beira da praia ouvindo bossa nova e sorrindo à toa.", score: "helena" },
+                    { t: "Em cima de um carro importado ostentando o luxo do Divino.", score: "carminha" },
+                    { t: "Embaixo de uma chuva misteriosa e milagrosa no deserto.", score: "jade" },
+                    { t: "No meio de um churrasco animado no meu bar favorito.", score: "jura" }
+                ]
+            },
+            {
+                q: "Como você se descreve em momentos intensos de crise?",
+                options: [
+                    { t: "Acolhedora, mas sofro muito guardando os segredos dos outros.", score: "helena" },
+                    { t: "Implacável, ninguém consegue resistir à minha liderança.", score: "carminha" },
+                    { t: "Incompreendida, mas persigo meus desejos custe o que custar.", score: "jade" },
+                    { t: "Forte e independente, não deixo ninguém pisar nos meus amigos.", score: "jura" }
+                ]
+            }
+        ];
+
+        const quizResults = {
+            'helena': {
+                name: "Helena de Manoel Carlos",
+                desc: "Você é doce, elegante e vive na eterna melancolia romântica do Leblon. Seus dramas são dignos de uma trilha com saxofone e o café é seu melhor amigo nas conversas mais sérias."
+            },
+            'carminha': {
+                name: "Carminha de Avenida Brasil",
+                desc: "Você não aceita menos que o topo absoluto do mundo! Seus planos são geniais, sua presença é gigante e ninguém se atreve a ficar no seu caminho quando você decide agir."
+            },
+            'jade': {
+                name: "Jade de O Clone",
+                desc: "Seu espírito é internacional e exótico. Apaixonada, cheia de crenças fortes e apaixonante, você está sempre disposta a dançar a vida para alcançar a própria felicidade."
+            },
+            'jura': {
+                name: "Dona Jura de O Clone",
+                desc: "Você é carismática, alegre e o pilar principal do seu grupo de amigos! 'Não é brinquedo não!' – você protege quem ama e seu coração generoso acolhe a todos com festa e comidinha boa."
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { helena: 0, carminha: 0, jade: 0, jura: 0 };
+
+        function loadQuestion() {
+            if(currentQuestion >= quizQuestions.length) {
+                showQuizResult();
+                return;
+            }
+
+            const qData = quizQuestions[currentQuestion];
+            document.getElementById('current-question-num').innerText = currentQuestion + 1;
+            document.getElementById('progress-bar').style.width = ((currentQuestion + 1) / quizQuestions.length * 100) + '%';
+            document.getElementById('quiz-question-text').innerText = qData.q;
+
+            let optionsHtml = '';
+            qData.options.forEach((opt, idx) => {
+                optionsHtml += `
+                    <button onclick="answerQuiz('${opt.score}')" class="w-full text-left bg-zinc-800/80 hover:bg-zinc-700/80 border border-white/5 hover:border-dramaGold/40 px-6 py-4 rounded-xl font-medium text-zinc-200 hover:text-white transition-all duration-200">
+                        ${opt.t}
+                    </button>
+                `;
+            });
+            document.getElementById('quiz-options').innerHTML = optionsHtml;
+        }
+
+        function answerQuiz(scoreKey) {
+            scores[scoreKey]++;
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-box').classList.add('hidden');
+            
+            // Determinar maior score
+            let maxKey = 'helena';
+            let maxVal = -1;
+            for(let key in scores) {
+                if(scores[key] > maxVal) {
+                    maxVal = scores[key];
+                    maxKey = key;
+                }
+            }
+
+            const res = quizResults[maxKey];
+            document.getElementById('result-name').innerText = res.name;
+            document.getElementById('result-description').innerText = res.desc;
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            scores = { helena: 0, carminha: 0, jade: 0, jura: 0 };
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Bilheteria & Calculadora Dinâmica de Preços
+        let currentQty = 1;
+        let discountPct = 0;
+
+        function changeQty(amount) {
+            currentQty = Math.max(1, currentQty + amount);
+            document.getElementById('ticket-qty').innerText = currentQty;
+            calculateTotal();
+        }
+
+        function applyCoupon() {
+            const coupon = document.getElementById('coupon-code').value.trim().toUpperCase();
+            const msgEl = document.getElementById('coupon-msg');
+            
+            if(coupon === "VALEAPENA") {
+                discountPct = 15;
+                msgEl.innerText = "Cupom 'VALEAPENA' aplicado: 15% de Desconto garantido!";
+                msgEl.className = "text-xs mt-1.5 text-emerald-400 font-bold block";
+            } else {
+                discountPct = 0;
+                msgEl.innerText = "Cupom inválido ou expirado.";
+                msgEl.className = "text-xs mt-1.5 text-red-400 font-bold block";
+            }
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const singlePrice = parseFloat(document.getElementById('ticket-type').value);
+            const subtotal = singlePrice * currentQty;
+            const discount = subtotal * (discountPct / 100);
+            const total = subtotal - discount;
+
+            document.getElementById('subtotal-val').innerText = "R$ " + subtotal.toFixed(2).replace('.', ',');
+            document.getElementById('discount-val').innerText = "- R$ " + discount.toFixed(2).replace('.', ',');
+            document.getElementById('total-val').innerText = "R$ " + total.toFixed(2).replace('.', ',');
+        }
+
+        // Carregar primeiras etapas ao iniciar
+        window.onload = function() {
+            loadQuestion();
+            calculateTotal();
+        };
+    </script>
 </body>
 </html>
